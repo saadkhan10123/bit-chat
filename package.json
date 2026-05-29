@@ -9,6 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@noble/ciphers": "^2.2.0",
+    "@noble/hashes": "^2.2.0",
+    "argon2-browser": "^1.18.0",
+    "firebase": "^12.14.0",
     "next": "16.2.6",
     "react": "19.2.4",
     "react-dom": "19.2.4"

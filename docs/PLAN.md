@@ -14,13 +14,13 @@ Last updated: 2026-05-29
 - Network admin threat model: basic metadata minimization now; add detailed obfuscation plan later for approval.
 
 ## Progress
-- [ ] Phase 1: Define requirements and threat model.
-- [ ] Phase 2: Crypto design (KDF, room ID, message encryption).
-- [ ] Phase 3: Firebase data model and security rules.
-- [ ] Phase 4: Next.js project scaffolding and config.
-- [ ] Phase 5: Real-time messaging flow.
-- [ ] Phase 6: Alias generation and uniqueness per room.
-- [ ] Phase 7: Privacy and metadata minimization hardening.
+- [x] Phase 1: Define requirements and threat model.
+- [x] Phase 2: Crypto design (KDF, room ID, message encryption).
+- [x] Phase 3: Firebase data model and security rules.
+- [x] Phase 4: Next.js project scaffolding and config.
+- [x] Phase 5: Real-time messaging flow.
+- [x] Phase 6: Alias generation and uniqueness per room.
+- [x] Phase 7: Privacy and metadata minimization hardening.
 - [ ] Phase 8: Testing plan.
 - [ ] Phase 9: Deployment plan.
 
