@@ -89,3 +89,28 @@ export function decryptMessage(
 
   return textDecoder.decode(plaintext);
 }
+
+export function encryptFile(
+  roomKey: Uint8Array,
+  fileBytes: Uint8Array
+): EncryptedPayload {
+  const nonce = randomBytes(24);
+  const cipher = xchacha20poly1305(roomKey, nonce);
+  const ciphertext = cipher.encrypt(fileBytes);
+
+  return {
+    v: 1,
+    n: base64UrlEncode(nonce),
+    c: base64UrlEncode(ciphertext),
+  };
+}
+
+export function decryptFile(
+  roomKey: Uint8Array,
+  payload: EncryptedPayload
+): Uint8Array {
+  const nonce = base64UrlDecode(payload.n);
+  const ciphertext = base64UrlDecode(payload.c);
+  const cipher = xchacha20poly1305(roomKey, nonce);
+  return cipher.decrypt(ciphertext);
+}

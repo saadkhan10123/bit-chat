@@ -10,7 +10,7 @@ Last updated: 2026-05-29
 
 ## Decisions
 - Room key model: passphrase-based.
-- Alias uniqueness: per room.
+- Alias uniqueness: Allowed (non-unique display names with deduplicated rosters to prevent orphaned session lockouts).
 - Network admin threat model: basic metadata minimization now; add detailed obfuscation plan later for approval.
 
 ## Progress

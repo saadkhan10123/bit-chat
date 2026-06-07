@@ -1,0 +1,9 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /rooms/{roomId}/files/{fileId} {
+      // Access is gated by knowledge of the non-guessable, cryptographically derived roomId.
+      allow read, write: if roomId.size() > 0;
+    }
+  }
+}

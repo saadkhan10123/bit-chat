@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --page-bg: #f7f1e8;
+  --page-bg: #f5eedf;
   --page-ink: #1c1a17;
-  --page-ink-muted: rgba(28, 26, 23, 0.65);
+  --page-ink-muted: rgba(28, 26, 23, 0.6);
   --accent: #ff6b35;
-  --accent-soft: rgba(255, 107, 53, 0.15);
+  --accent-soft: rgba(255, 107, 53, 0.12);
+  --accent-ink: #ffffff;
+  --bubble-out: #ff6b35;
+  --bubble-out-text: #ffffff;
+  --bubble-in: #ffffff;
+  --bubble-in-text: #1c1a17;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --border-light: rgba(28, 26, 23, 0.08);
 }
 
 @theme inline {
@@ -13,16 +22,96 @@
   --font-mono: var(--font-plex-mono);
 }
 
+html,
 body {
-  background:
-    radial-gradient(circle at top, rgba(255, 255, 255, 0.85), transparent 55%),
-    radial-gradient(circle at 20% 20%, var(--accent-soft), transparent 40%),
-    linear-gradient(160deg, #f9f2e7 0%, #f2ebe2 55%, #f7f2ea 100%);
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #dad3c8;
   color: var(--page-ink);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow: hidden; /* Lock outer window scroll but allow layout fluid resizing */
+}
+
+/* WhatsApp/Telegram-style top color strip on desktop */
+@media (min-width: 1024px) {
+  body::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 127px;
+    background: #ff6b35; /* Orange brand color banner */
+    z-index: -1;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eae6df; /* slightly softer background behind the centered frame */
+  }
+}
+
+/* Dark mode HTML & Body overrides */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background: #121212;
+  --page-ink: #f5eedf;
+  --page-ink-muted: rgba(245, 238, 223, 0.6);
+}
+
+@media (min-width: 1024px) {
+  html.dark body::before {
+    background: #cc5220; /* Deep orange banner */
+  }
+  html.dark body {
+    background: #121212;
+  }
 }
 
 ::selection {
   background: var(--accent);
   color: #ffffff;
 }
+
+/* Custom minimal scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(28, 26, 23, 0.12);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(28, 26, 23, 0.25);
+}
+
+/* Smooth active feedback without highlighting text */
+.interactive-tap {
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.1s ease, opacity 0.1s ease;
+}
+
+.interactive-tap:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
